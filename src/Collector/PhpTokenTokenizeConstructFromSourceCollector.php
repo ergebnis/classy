@@ -65,6 +65,9 @@ final class PhpTokenTokenizeConstructFromSourceCollector implements ConstructFro
         $this->classyTokenKindToType = $classyTokenKindToType;
     }
 
+    /**
+     * @return ConstructFromSource[]
+     */
     public function collectFromSource(Source $source): array
     {
         try {

@@ -46,9 +46,9 @@ final class DefaultConstructFromSplFileInfoCollector implements ConstructFromSpl
 
         try {
             $constructsFromSource = $this->constructFromSourceCollector->collectFromSource($source);
-        } catch (Exception\SourceCouldNotBeParsed $exception) {
+        } catch (Exception\SourceCouldNotBeParsed $sourceCouldNotBeParsed) {
             /** @var \ParseError $parseError */
-            $parseError = $exception->getPrevious();
+            $parseError = $sourceCouldNotBeParsed->getPrevious();
 
             throw Exception\FileCouldNotBeParsed::atFilePathWithParseError(
                 $filePath,

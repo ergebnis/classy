@@ -61,6 +61,9 @@ final class TokenGetAllConstructFromSourceCollector implements ConstructFromSour
         $this->classyTokenKindToType = $classyTokenKindToType;
     }
 
+    /**
+     * @return ConstructFromSource[]
+     */
     public function collectFromSource(Source $source): array
     {
         try {
