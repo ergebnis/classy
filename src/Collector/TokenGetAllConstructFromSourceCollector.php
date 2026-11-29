@@ -62,7 +62,7 @@ final class TokenGetAllConstructFromSourceCollector implements ConstructFromSour
     }
 
     /**
-     * @return ConstructFromSource[]
+     * @return list<ConstructFromSource>
      */
     public function collectFromSource(Source $source): array
     {

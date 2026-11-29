@@ -66,7 +66,7 @@ final class PhpTokenTokenizeConstructFromSourceCollector implements ConstructFro
     }
 
     /**
-     * @return ConstructFromSource[]
+     * @return list<ConstructFromSource>
      */
     public function collectFromSource(Source $source): array
     {
