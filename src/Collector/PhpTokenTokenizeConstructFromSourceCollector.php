@@ -106,6 +106,7 @@ final class PhpTokenTokenizeConstructFromSourceCollector implements ConstructFro
                 }
 
                 $namespace = \implode('\\', $namespaceSegments);
+
                 $namespacePrefix = $namespace . '\\';
 
                 continue;

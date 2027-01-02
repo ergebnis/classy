@@ -102,14 +102,20 @@ final class TokenGetAllConstructFromSourceCollector implements ConstructFromSour
             $token = $sequence[$index];
 
             // collect namespace name
-            if (\is_array($token) && \T_NAMESPACE === $token[0]) {
+            if (
+                \is_array($token)
+                && \T_NAMESPACE === $token[0]
+            ) {
                 $namespaceSegments = [];
 
                 // collect namespace segments
                 for ($index = self::significantTokenIndexAfter($index, $sequence, $count); $index < $count; ++$index) {
                     $token = $sequence[$index];
 
-                    if (\is_array($token) && !\in_array($token[0], $namespaceSegmentOrNamespaceTokenKinds, true)) {
+                    if (
+                        \is_array($token)
+                        && !\in_array($token[0], $namespaceSegmentOrNamespaceTokenKinds, true)
+                    ) {
                         continue;
                     }
 
@@ -123,6 +129,7 @@ final class TokenGetAllConstructFromSourceCollector implements ConstructFromSour
                 }
 
                 $namespace = \implode('\\', $namespaceSegments);
+
                 $namespacePrefix = $namespace . '\\';
 
                 continue;
@@ -148,7 +155,10 @@ final class TokenGetAllConstructFromSourceCollector implements ConstructFromSour
                 $token = $sequence[$current];
 
                 // if significant token before T_CLASS is T_NEW, it's an instantiation of an anonymous class
-                if (\is_array($token) && \T_NEW === $token[0]) {
+                if (
+                    \is_array($token)
+                    && \T_NEW === $token[0]
+                ) {
                     continue;
                 }
             }
@@ -183,7 +193,10 @@ final class TokenGetAllConstructFromSourceCollector implements ConstructFromSour
         for ($current = $index + 1; $current < $count; ++$current) {
             $token = $sequence[$current];
 
-            if (\is_array($token) && \in_array($token[0], self::$insignificantTokenKinds, true)) {
+            if (
+                \is_array($token)
+                && \in_array($token[0], self::$insignificantTokenKinds, true)
+            ) {
                 continue;
             }
 
@@ -205,7 +218,10 @@ final class TokenGetAllConstructFromSourceCollector implements ConstructFromSour
         for ($current = $index - 1; -1 < $current; --$current) {
             $token = $sequence[$current];
 
-            if (\is_array($token) && \in_array($token[0], self::$insignificantTokenKinds, true)) {
+            if (
+                \is_array($token)
+                && \in_array($token[0], self::$insignificantTokenKinds, true)
+            ) {
                 continue;
             }
 
